@@ -13,7 +13,9 @@
     <version>0.0.1-SNAPSHOT</version>
     <name>microservices-skeleton</name>
     <description>Skeleton app for Spring Boot</description>
-    <packaging>pom</packaging>
+    <packaging>
+        pom
+    </packaging>
     <properties>
         <java.version>11</java.version>
         <spring-boot-version>2.3.12.RELEASE</spring-boot-version>
@@ -41,6 +43,7 @@
                 </exclusions>
             </dependency>
         </dependencies>
+
     </dependencyManagement>
 
     <build>
@@ -50,7 +53,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <release>11</release>
+                    <source>11</source>
+                    <target>11</target>
                 </configuration>
             </plugin>
         </plugins>
@@ -61,6 +65,7 @@
                     <artifactId>spring-boot-maven-plugin</artifactId>
                     <version>${spring-boot-version}</version>
                 </plugin>
+
             </plugins>
         </pluginManagement>
 

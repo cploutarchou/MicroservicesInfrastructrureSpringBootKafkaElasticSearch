@@ -1,7 +1,0 @@
-twitter-to-kafka-service:
-  twitter-keywords:
-    - Elon Musk
-    - crypto
-    - ethereum
-    - binance
-  welcome-message: Hello microservice

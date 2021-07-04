@@ -1,0 +1,11 @@
+twitter-to-kafka-service:
+  twitter-keywords:
+    - Elon Musk
+    - crypto
+    - ethereum
+    - binance
+  welcome-message: Hello microservices!
+  enable-mock-tweets: false
+  mock-min-tweet-length: 15
+  mock-max-tweet-length: 15
+  mock-sleep-ms : 1000

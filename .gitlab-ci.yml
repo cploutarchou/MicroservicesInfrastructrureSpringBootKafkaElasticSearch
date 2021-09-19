@@ -4,8 +4,8 @@ variables:
   # `installAtEnd` and `deployAtEnd` are only effective with recent version of the corresponding plugins.
   MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
   JAVA_HOME : $JAVA_11_HOME
-before_script:  
-   - export $JAVA_HOME 
+before_script:
+   - export $JAVA_HOME
 # This template uses jdk8 for verifying and deploying images
 image: maven:3.8.2-jdk-11-slim
 
@@ -29,17 +29,9 @@ cache:
 verify:jdk11:
   <<: *verify
 
-# To deploy packages from CI, create a ci_settings.xml file
-# For deploying packages to GitLab's Maven Repository: See https://docs.gitlab.com/ee/user/packages/maven_repository/index.html#create-maven-packages-with-gitlab-cicd for more details.
-# Please note: The GitLab Maven Repository is currently only available in GitLab Premium / Ultimate.
-# For `master` branch run `mvn deploy` automatically.
-deploy:jdk11:
-  stage: deploy
+deploy:
+  image: maven:3.6-jdk-11
   script:
-    - if [ ! -f ci_settings.xml ];
-      then echo "CI settings missing\! If deploying to GitLab Maven Repository, please see https://docs.gitlab.com/ee/user/packages/maven_repository/index.html#create-maven-packages-with-gitlab-cicd for instructions.";
-      fi
-    - 'mvn $MAVEN_CLI_OPTS deploy -s ci_settings.xml'
+    - 'mvn deploy -s ci_settings.xml -DskipTests'
   only:
-    variables:
-      - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - main

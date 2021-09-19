@@ -1,5 +1,8 @@
-# Getting Started
+# Pipeline Status : [![pipeline status](https://cygit.eu/public-projects/MicroservicesInfrastructrureSpringBootKafkaElasticSearch/badges/master/pipeline.svg)](https://cygit.eu/public-projects/MicroservicesInfrastructrureSpringBootKafkaElasticSearch/-/commits/master)
 
+_________
+# Getting Started
+_________________
 ### Reference Documentation
 For further reference, please consider the following sections:
 

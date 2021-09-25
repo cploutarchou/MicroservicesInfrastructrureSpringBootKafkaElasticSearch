@@ -47,6 +47,10 @@
         <repository>
             <id>confluent</id>
             <url>https://packages.confluent.io/maven/</url>
+    <repositories>
+        <repository>
+            <id>confluent</id>
+            <url>https://packages.confluent.io/maven/</url>
         </repository>
         <repository>
             <id>gitlab-maven</id>
@@ -67,6 +71,11 @@
     <dependencyManagement>
         <dependencies>
             <!-- LOCAL -->
+            <dependency>
+                <groupId>com.microservices</groupId>
+                <artifactId>elastic-model</artifactId>
+                <version>${project.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.microservices</groupId>
                 <artifactId>kafka-consumer</artifactId>
